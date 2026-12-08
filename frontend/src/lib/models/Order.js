@@ -24,4 +24,4 @@ const orderSchema = new mongoose.Schema({
   status: { type: String, enum: ["processing", "shipped", "delivered", "cancelled"], default: "processing" }
 }, { timestamps: true });
 
-export default mongoose.model("Order", orderSchema);
+export default mongoose.models.Order || mongoose.model("Order", orderSchema);
