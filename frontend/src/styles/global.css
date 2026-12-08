@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
 
 :root {
   --ivory:#FAF7F2; --rose:#D9B8B0; --blush:#EAD8D2; --sage:#A8B5A0;
@@ -6,12 +5,12 @@
   --shadow:0 14px 40px rgba(73,60,56,.09);
 }
 * { box-sizing:border-box; }
-body { margin:0; font-family:"Lato",Arial,sans-serif; color:var(--cocoa); background:var(--ivory); }
+body { margin:0; font-family:var(--font-lato),Arial,sans-serif; color:var(--cocoa); background:var(--ivory); }
 button,input,textarea,select { font:inherit; }
 button,a { cursor:pointer; }
 a { color:inherit; text-decoration:none; }
 img { display:block; width:100%; }
-h1,h2,h3,.brand { font-family:"Playfair Display",Georgia,serif; }
+h1,h2,h3,.brand { font-family:var(--font-playfair),Georgia,serif; }
 h1,h2,h3,p { margin-top:0; }
 .navbar { height:78px; display:flex; align-items:center; padding:0 6%; border-bottom:1px solid rgba(73,60,56,.08); background:rgba(250,247,242,.96); position:sticky; top:0; z-index:20; }
 .brand { display:flex; flex-direction:column; line-height:.85; letter-spacing:2px; min-width:150px; }
@@ -26,7 +25,7 @@ h1,h2,h3,p { margin-top:0; }
 .icon-button { width:38px; height:38px; border:1px solid var(--line); background:white; display:grid; place-items:center; border-radius:50%; color:var(--cocoa); }
 .hero { min-height:610px; background:linear-gradient(90deg,rgba(250,247,242,.96) 0%,rgba(250,247,242,.72) 38%,rgba(250,247,242,.05) 68%), url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=88") center 25%/cover; display:flex; align-items:center; padding:0 9%; }
 .hero-content { max-width:540px; }.hero h1 { font-size:76px; line-height:.95; margin:12px 0 22px; font-weight:500; }.hero-content>p:not(.eyebrow) { font-size:18px; color:#74665f; margin-bottom:30px; }
-.eyebrow { font-family:"Lato",sans-serif; font-size:11px; letter-spacing:3px; font-weight:700; color:#8D7B72; }
+.eyebrow { font-family:var(--font-lato),sans-serif; font-size:11px; letter-spacing:3px; font-weight:700; color:#8D7B72; }
 .section { max-width:1180px; margin:auto; padding:88px 24px; }.soft-section { max-width:none; background:#F5F0E9; }.soft-section>* { max-width:1132px; margin-left:auto; margin-right:auto; }
 .section-heading { display:flex; justify-content:space-between; align-items:end; margin-bottom:32px; }.section-heading h2 { font-size:42px; margin:8px 0 0; }.section-heading>a { display:flex; align-items:center; gap:7px; border-bottom:1px solid var(--cocoa); padding-bottom:5px; font-size:14px; }
 .category-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }.category-card { height:430px; position:relative; overflow:hidden; }.category-card img { height:100%; object-fit:cover; transition:.5s; }.category-card:hover img { transform:scale(1.035); }.category-card>div { position:absolute; left:16px; right:16px; bottom:16px; background:rgba(255,255,255,.94); height:58px; display:flex; justify-content:space-between; align-items:center; padding:0 18px; font-family:"Playfair Display"; }
@@ -64,7 +63,7 @@ h1,h2,h3,p { margin-top:0; }
 .modest-editorial { height:500px; position:relative; overflow:hidden; background:#EAD8D2; display:flex; align-items:center; justify-content:center; }
 .modest-editorial img { width:100%; height:100%; object-fit:contain; object-position:center; transition:transform .4s; }
 .modest-editorial:hover img { transform:scale(1.02); }
-.modest-editorial span { position:absolute; left:12px; right:12px; bottom:12px; min-height:48px; display:flex; justify-content:space-between; align-items:center; padding:0 14px; background:rgba(255,255,255,.95); font-family:"Playfair Display",Georgia,serif; }
+.modest-editorial span { position:absolute; left:12px; right:12px; bottom:12px; min-height:48px; display:flex; justify-content:space-between; align-items:center; padding:0 14px; background:rgba(255,255,255,.95); font-family:var(--font-playfair),Georgia,serif; }
 @media(max-width:900px) {
   .modest-section { grid-template-columns:1fr; gap:28px; }
   .modest-copy>p:not(.eyebrow) { max-width:600px; }

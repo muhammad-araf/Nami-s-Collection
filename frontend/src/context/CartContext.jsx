@@ -1,4 +1,6 @@
-import { createContext, useContext, useMemo, useState } from "react";
+"use client";
+
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const CartContext = createContext(null);
 const STORAGE_KEY = "nami_cart";
@@ -13,7 +15,12 @@ const readStoredCart = () => {
 };
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(readStoredCart);
+  const [items, setItems] = useState([]);
+
+  // Load the persisted cart after mount (localStorage is browser-only).
+  useEffect(() => {
+    setItems(readStoredCart());
+  }, []);
 
   const persist = (nextItems) => {
     setItems(nextItems);
