@@ -1,6 +1,6 @@
 # Nami's Collection
 
-A complete MERN women's fashion boutique with secure JWT authentication and role-based access control.
+A complete full-stack Next.js women's fashion boutique with secure JWT authentication and role-based access control. The frontend and the API (Next.js route handlers under `frontend/src/app/api`) run as one app.
 
 ## Features
 
@@ -17,7 +17,7 @@ A complete MERN women's fashion boutique with secure JWT authentication and role
 
 ## Tech Stack
 
-Next.js (App Router), React, Axios, Node.js, Express.js, MongoDB, Mongoose, bcryptjs, JWT and CSS.
+Next.js (App Router, frontend + API route handlers), React, Axios, MongoDB, Mongoose, bcryptjs, JWT and CSS.
 
 ## Prerequisites
 
@@ -28,22 +28,19 @@ Next.js (App Router), React, Axios, Node.js, Express.js, MongoDB, Mongoose, bcry
 ## Installation
 
 ```bash
-cd backend
+cd frontend
 npm install
-copy .env.example .env
-cd ../frontend
-npm install
-copy .env.example .env
+copy .env.example .env.local
 ```
 
-Update `backend/.env` with a real `MONGO_URI` and a strong random `JWT_SECRET`.
+Update `frontend/.env.local` with a real `MONGO_URI` and a strong random `JWT_SECRET`.
 
 ## Create the Initial Admin
 
-Set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`, then run:
+Set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `frontend/.env.local`, then run:
 
 ```bash
-cd backend
+cd frontend
 npm run create-admin
 ```
 
@@ -51,21 +48,21 @@ The script creates or promotes the configured account to `admin`.
 
 ## Run the Project
 
-Backend:
-
-```bash
-cd backend
-npm run dev
-```
-
-Frontend:
+One command runs the site and the API together:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open `http://localhost:3000`. The API runs at `http://localhost:5000`; the frontend proxies `/api` to it in development, so no API URL configuration is needed locally.
+Open `http://localhost:3000`. The API is served by the same app at `/api` — no separate backend process and no API URL configuration is needed.
+
+For a zero-setup demo with an in-memory database (data is discarded on exit):
+
+```bash
+cd frontend
+npm run dev:local
+```
 
 ## API Endpoints
 
@@ -94,7 +91,7 @@ Normal users receive `403 Forbidden` for admin-only APIs and cannot change their
 
 ## Deploy to Vercel
 
-The root `vercel.json` configures the `frontend` and `backend` as services in one Vercel project. Import the repository with its root directory set to the repository root; the service configuration handles each app's build separately. The API remains available under `/api`, and frontend routes support direct links.
+The root `vercel.json` configures the single Next.js app in `frontend` as one Vercel service. Import the repository with its root directory set to the repository root. The site and the API are served together: pages at `/` and the API under `/api`, with direct links supported.
 
 Add these environment variables in the Vercel project settings:
 
@@ -106,8 +103,8 @@ Add these environment variables in the Vercel project settings:
 | `NEXT_PUBLIC_API_URL` | No | Only if the API is hosted on a different origin; defaults to `/api` |
 | `JWT_EXPIRES_IN` | No | Token lifetime; defaults to `7d` |
 
-`CLIENT_URL` is only needed if the frontend is hosted on a different origin; the default single-domain setup does not require it. Vercel supplies `PORT` and `NODE_ENV`. `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only needed when running the one-time `npm run create-admin` script, not for normal app runtime.
+No `CLIENT_URL`, `PORT` or `VITE_API_URL` is needed anymore — the API runs in the same app and origin. `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only needed when running the one-time `npm run create-admin` script, not for normal app runtime. In MongoDB Atlas, allow network access from anywhere (0.0.0.0/0) so Vercel's servers can connect.
 
 ## Local In-Memory Database
 
-For a quick local demo without a MongoDB service installed, run the backend with `npm run dev:local`. It starts a temporary MongoDB instance in memory, so users and orders are cleared when the backend stops. For persistent data, configure `MONGO_URI` and run the backend with `npm run dev`.
+For a quick local demo without a MongoDB service installed, run `npm run dev:local` in `frontend`. It starts a temporary MongoDB instance in memory and serves the whole app (site + API) on port 3000; users and orders are cleared when it stops. Set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` to have an admin account seeded for the demo. For persistent data, configure `MONGO_URI` and run `npm run dev`.
