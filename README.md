@@ -17,7 +17,7 @@ A complete MERN women's fashion boutique with secure JWT authentication and role
 
 ## Tech Stack
 
-React, React Router, Axios, Vite, Node.js, Express.js, MongoDB, Mongoose, bcryptjs, JWT and CSS.
+Next.js (App Router), React, Axios, Node.js, Express.js, MongoDB, Mongoose, bcryptjs, JWT and CSS.
 
 ## Prerequisites
 
@@ -65,7 +65,7 @@ cd frontend
 npm run dev
 ```
 
-Open `http://localhost:5173`. The API runs at `http://localhost:5000`.
+Open `http://localhost:3000`. The API runs at `http://localhost:5000`; the frontend proxies `/api` to it in development, so no API URL configuration is needed locally.
 
 ## API Endpoints
 
@@ -102,7 +102,8 @@ Add these environment variables in the Vercel project settings:
 |---|---|---|
 | `MONGO_URI` | Yes | Your MongoDB Atlas connection string |
 | `JWT_SECRET` | Yes | A strong, private signing secret |
-| `VITE_API_URL` | Yes | `/api` |
+| `NEXT_PUBLIC_SITE_URL` | No | Your public site URL, used for sitemap/SEO links |
+| `NEXT_PUBLIC_API_URL` | No | Only if the API is hosted on a different origin; defaults to `/api` |
 | `JWT_EXPIRES_IN` | No | Token lifetime; defaults to `7d` |
 
 `CLIENT_URL` is only needed if the frontend is hosted on a different origin; the default single-domain setup does not require it. Vercel supplies `PORT` and `NODE_ENV`. `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only needed when running the one-time `npm run create-admin` script, not for normal app runtime.
